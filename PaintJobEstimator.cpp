@@ -45,15 +45,32 @@ int main()
     }
 
     double averagePaintPrice = 0.0;
+
     if (totalSqFt > 0)
     {
         averagePaintPrice = weightedPriceSum / totalSqFt;
     }
 
+    // Calculate the gallons needed and total labor hours
+    int totalGallons = calculateGallons(totalSqFt);
+    double laborHours = calculateLaborHours(totalSqFt);
+
+    // Calculate the paint and labor costs
+    double paintCost = calculatePaintCost(totalGallons, averagePaintPrice);
+    double laborCost = calculateLaborCost(laborHours);
+    double totalCost = paintCost + laborCost;
+
     // Temporary test output to verify calculations
     cout << "\nTotal wall area: " << totalSqFt << endl;
     cout << "Weighted price sum: " << weightedPriceSum << endl;
     cout << "Average paint price: $" << fixed << setprecision(2) << averagePaintPrice << endl;
+
+    // Test the gallons needed and labor hours
+    cout << "Gallons needed: " << totalGallons << endl;
+    cout << "Labor hours: " << fixed << setprecision(2) << laborHours << endl;
+    cout << "Paint cost: $" << paintCost << endl;
+    cout << "Labor charges: $" << laborCost << endl;
+    cout << "Total estimated cost: $" << totalCost << endl;
 
     return 0;
 }
@@ -145,4 +162,24 @@ double getRoomPaintPrice()
         cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Discard any remaining input
         return roomPaintPrice; // Valid input, return the paint price
     }
+}
+
+int calculateGallons(double totalSqFt)
+{
+    return static_cast<int>(ceil(totalSqFt * gallonsPerSqFt));
+}
+
+double calculateLaborHours(double totalSqFt)
+{
+    return totalSqFt * laborHoursPerSqFt;
+}
+
+double calculatePaintCost(int totalGallons, double averagePaintPrice)
+{
+    return totalGallons * averagePaintPrice;
+}
+
+double calculateLaborCost(double laborHours)
+{
+    return laborHours * laborRate;
 }
