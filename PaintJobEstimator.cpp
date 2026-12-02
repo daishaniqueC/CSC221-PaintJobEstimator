@@ -1,4 +1,4 @@
-// This program estimates the cost of a paint job based on square footage and paint price entered for each room. It calculates the total gallons of paint needed, and the overall cost of the paint job and labor.
+// This program estimates the total paint and labor costs of a paint job based on the wall area and paint price entered for each room.
 #include <iostream>
 #include <iomanip>
 #include <cmath>
@@ -12,18 +12,77 @@ const double laborHoursPerSqFt = 8.0 / 110.0;
 const double laborRate = 25.0;
 
 // Function prototypes
-int getNumRooms(); // Function prototype for getting the number of rooms
+// Function: getNumRooms
+// Purpose: Collects and validates the number of rooms.
+// Parameters: None
+// Returns: int - the number of rooms.
+// Preconditions: None
+// Postconditions: Returns a whole number of at least 1.
+int getNumRooms(); 
+
+// Function: getRoomArea
+// Purpose: Collects and validates the wall area of a room.
+// Parameters: None
+// Returns: double - the wall area in square feet.
+// Preconditions: None
+// Postconditions: Returns a wall area of 0 or greater.
 double getRoomArea();
+
+// Function: getRoomPaintPrice
+// Purpose: Collects and validates the price of paint per gallon.
+// Parameters: None
+// Returns: double - the price of paint per gallon.
+// Preconditions: None
+// Postconditions: Returns a paint price of $10.00 or greater.
 double getRoomPaintPrice();
 
 // Function prototypes for calculations
+// Function: calculateGallons
+// Purpose: Calculates the total gallons of paint needed.
+// Parameters: double totalSqFt - by value
+// Returns: int - the total gallons of paint needed.
+// Preconditions: totalSqFt >= 0 and the result fits in an int.
+// Postconditions: Returns the total gallons rounded up to a whole number.
 int calculateGallons(double totalSqFt);
+
+// Function: calculateLaborHours
+// Purpose: Calculates the total labor hours needed.
+// Parameters: double totalSqFt - by value
+// Returns: double - the total labor hours.
+// Preconditions: totalSqFt >= 0.
+// Postconditions: Returns the labor hours based on the combined wall area.
 double calculateLaborHours(double totalSqFt);
+
+// Function: calculatePaintCost
+// Purpose: Calculates the total paint cost.
+// Parameters: int totalGallons, double averagePaintPrice - both by value
+// Returns: double - the total paint cost.
+// Preconditions: totalGallons >= 0, averagePaintPrice >= 0.
+// Postconditions: Returns the total gallons multiplied by the average paint price.
 double calculatePaintCost(int totalGallons, double averagePaintPrice);
+
+// Function: calculateLaborCost
+// Purpose: Calculates the total cost of labor.
+// Parameters: double laborHours - by value
+// Returns: double - the total labor cost.
+// Preconditions: laborHours >= 0.
+// Postconditions: Returns the labor hours multiplied by the hourly labor rate.
 double calculateLaborCost(double laborHours);
 
+// Function: displayEstimate
+// Purpose: Displays the final paint job estimate.
+// Parameters: double totalSqFt, int totalGallons, double laborHours, double paintCost, double laborCost, double totalCost - all by value
+// Returns: void
+// Preconditions: All calculations have been completed.
+// Postconditions: Displays the wall area, gallons, labor hours, paint cost, labor charges, and total estimated cost.
 void displayEstimate(double totalSqFt, int totalGallons, double laborHours, double paintCost, double laborCost, double totalCost);
 
+// Function: main
+// Purpose: Manages the user input, calculations, and display of the paint job estimate.
+// Parameters: None
+// Returns: int - 0 upon successful completion.
+// Preconditions: None
+// Postconditions: The final paint job estimate has been displayed.
 int main()
 {
     cout << "Paint Job Estimator" << endl;
@@ -35,7 +94,7 @@ int main()
 
     for (int room = 1; room <= numRooms; room++)
     {
-        cout <<"\nRoom " << room << endl;
+        cout << "\nRoom " << room << endl;
 
         double roomSqFt = getRoomArea();
         double roomPaintPrice = getRoomPaintPrice();
@@ -93,7 +152,7 @@ int getNumRooms()
         cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Discard any remaining input
         return numRooms; // Valid input, return the number of rooms
     }
-    }
+}
 
    double getRoomArea()
 {
@@ -184,7 +243,7 @@ void displayEstimate(double totalSqFt, int totalGallons, double laborHours, doub
 
     cout << "Total wall area: " << totalSqFt << " sq ft" << endl;
     cout << "Gallons of paint needed: " << totalGallons << endl;
-    cout << "Labor hours: " << fixed << laborHours << endl;
+    cout << "Labor hours: " << laborHours << endl;
     cout << "Paint cost: $" << paintCost << endl;
     cout << "Labor charges: $" << laborCost << endl;
     cout << "------------------" << endl;
