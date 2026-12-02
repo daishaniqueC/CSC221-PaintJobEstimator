@@ -60,17 +60,8 @@ int main()
     double laborCost = calculateLaborCost(laborHours);
     double totalCost = paintCost + laborCost;
 
-    // Temporary test output to verify calculations
-    cout << "\nTotal wall area: " << totalSqFt << endl;
-    cout << "Weighted price sum: " << weightedPriceSum << endl;
-    cout << "Average paint price: $" << fixed << setprecision(2) << averagePaintPrice << endl;
-
-    // Test the gallons needed and labor hours
-    cout << "Gallons needed: " << totalGallons << endl;
-    cout << "Labor hours: " << fixed << setprecision(2) << laborHours << endl;
-    cout << "Paint cost: $" << paintCost << endl;
-    cout << "Labor charges: $" << laborCost << endl;
-    cout << "Total estimated cost: $" << totalCost << endl;
+    // Display the final paint job estimate
+    displayEstimate(totalSqFt, totalGallons, laborHours, paintCost, laborCost, totalCost);
 
     return 0;
 }
@@ -182,4 +173,20 @@ double calculatePaintCost(int totalGallons, double averagePaintPrice)
 double calculateLaborCost(double laborHours)
 {
     return laborHours * laborRate;
+}
+
+void displayEstimate(double totalSqFt, int totalGallons, double laborHours, double paintCost, double laborCost, double totalCost)
+{
+    cout << "\nPaint Job Estimate" << endl;
+    cout << "------------------" << endl;
+
+    cout << fixed << setprecision(2);
+
+    cout << "Total wall area: " << totalSqFt << " sq ft" << endl;
+    cout << "Gallons of paint needed: " << totalGallons << endl;
+    cout << "Labor hours: " << fixed << laborHours << endl;
+    cout << "Paint cost: $" << paintCost << endl;
+    cout << "Labor charges: $" << laborCost << endl;
+    cout << "------------------" << endl;
+    cout << "Total estimated cost: $" << totalCost << endl;
 }
