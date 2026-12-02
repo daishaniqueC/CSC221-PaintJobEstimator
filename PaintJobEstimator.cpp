@@ -28,20 +28,32 @@ int main()
 {
     cout << "Paint Job Estimator" << endl;
 
-    // Test: Get the number of rooms to be painted 
     int numRooms = getNumRooms();
 
-    cout << "Number of rooms: " << numRooms << endl;
+    double totalSqFt = 0.0;
+    double weightedPriceSum = 0.0;
 
-    // Test: Get the wall area of a room
-    double roomSqFt = getRoomArea();
+    for (int room = 1; room <= numRooms; room++)
+    {
+        cout <<"\nRoom " << room << endl;
 
-    cout << "Wall area: " << roomSqFt << endl;
+        double roomSqFt = getRoomArea();
+        double roomPaintPrice = getRoomPaintPrice();
 
-    // Test: Get the price of paint per gallon
-    double roomPaintPrice = getRoomPaintPrice();
+        totalSqFt += roomSqFt;
+        weightedPriceSum += roomSqFt * roomPaintPrice;
+    }
 
-    cout << "Paint price: $" << fixed << setprecision(2) << roomPaintPrice << endl;
+    double averagePaintPrice = 0.0;
+    if (totalSqFt > 0)
+    {
+        averagePaintPrice = weightedPriceSum / totalSqFt;
+    }
+
+    // Temporary test output to verify calculations
+    cout << "\nTotal wall area: " << totalSqFt << endl;
+    cout << "Weighted price sum: " << weightedPriceSum << endl;
+    cout << "Average paint price: $" << fixed << setprecision(2) << averagePaintPrice << endl;
 
     return 0;
 }
